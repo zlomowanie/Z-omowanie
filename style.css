@@ -1,0 +1,123 @@
+:root {
+  --clr-text: #222;
+  --clr-muted: #555;
+  --clr-bg: #f9f9f9;
+  --clr-primary: #e63946;
+  --clr-primary-dark: #d62828;
+  --clr-accent: #2a9d8f;
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+ul { list-style: none; }
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  line-height: 1.6;
+}
+
+/* 🔹 Górna belka */
+.topbar {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  box-shadow: var(--shadow);
+  z-index: 100;
+}
+.topbar-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.brand { font-weight: 700; }
+.brand small { color: var(--clr-muted); font-size: 0.9rem; }
+.cta-sm {
+  background: var(--clr-primary);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cta-sm:hover { background: var(--clr-primary-dark); }
+
+/* 🔹 Nagłówek */
+.hero {
+  background: url("autozlom.png") center/cover no-repeat;
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: auto;
+}
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+.hero p.lead {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+.btn {
+  display: inline-block;
+  background: var(--clr-primary);
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.btn:hover { background: var(--clr-primary-dark); }
+
+/* 🔹 Sekcje */
+section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+section h2 {
+  color: var(--clr-primary);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+section ul li::before {
+  content: "✔ ";
+  color: var(--clr-accent);
+  font-weight: bold;
+}
+
+/* 🔹 Stopka */
+footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* 🔹 Responsywność */
+@media (max-width: 600px) {
+  .hero { padding: 60px 16px; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero p.lead { font-size: 1rem; }
+  section h2 { font-size: 1.4rem; }
+}
